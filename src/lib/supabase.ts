@@ -5,7 +5,8 @@ const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
 
 export const isSupabaseConfigured = Boolean(url && key && !url.includes('YOUR_PROJECT'))
 export const supabase = isSupabaseConfigured ? createClient(url!, key!) : null
-export const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || '91XXXXXXXXXX'
+export const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || '919044448721'
+export const ADMIN_EMAIL = 'Mahadevmobileaccessories04@gmail.com'
 
 export type Category = { id: string; name: string; slug: string }
 export type Product = {
