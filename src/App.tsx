@@ -202,7 +202,27 @@ export default function App() {
       <div className="header-actions"><button className="cart-button" onClick={() => setCartOpen(true)}><ShoppingCart size={19}/><span>Cart</span><b>{totalItems}</b></button><button className="menu-toggle" onClick={() => setMobileMenu(!mobileMenu)} aria-label="Toggle menu">{mobileMenu ? <X/> : <Menu/>}</button></div>
     </header>
     <main>
-      <section className="hero" id="home"><div className="hero-copy"><span className="hero-kicker"><span className="kicker-dot"/> YOUR TECH, YOUR STYLE</span><h1>Small upgrades.<br/><span>Big difference.</span></h1><p>Discover everyday mobile accessories that keep you connected, powered up and looking good.</p><div className="hero-actions"><a className="primary-btn" href="#products">Explore collection <ArrowRight size={18}/></a><a className="secondary-link" href="#categories">Browse categories <ChevronDown size={16}/></a></div><div className="hero-proof"><div className="proof-avatars"><span>✓</span><span>★</span><span>+</span></div><span>Everyday essentials, picked for you</span></div></div><div className="hero-art"><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><div className="hero-sticker sticker-top"><Zap size={16}/> Power up</div><div className="hero-product-main"><img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=90" alt="Wireless earbuds"/></div><div className="hero-product-small"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=500&q=85" alt="Charging adapter"/></div><div className="hero-sticker sticker-bottom"><span className="sticker-check">✓</span> Made for everyday</div></div><div className="hero-index">01 <span/> 04</div></section>
+      <section className="hero hero-video" id="home">
+        <video className="hero-background-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
+          <source src="/hero-store.mp4" type="video/mp4" />
+        </video>
+        <div className="hero-video-shade"/>
+        <div className="hero-content">
+          <span className="hero-kicker"><i className="fa-solid fa-bolt"/> MAHADEV MOBILE ACCESSORIES</span>
+          <h1>Upgrade your<br/><span>everyday tech.</span></h1>
+          <p>From stylish phone covers to power-packed essentials, find the little things that make a big difference.</p>
+          <div className="hero-actions">
+            <a className="primary-btn" href="#products">Explore collection <i className="fa-solid fa-arrow-right"/></a>
+            <a className="hero-watch-link" href="#categories"><i className="fa-solid fa-grip"/> Browse categories</a>
+          </div>
+          <div className="hero-highlights">
+            <span><i className="fa-solid fa-check"/> Everyday essentials</span>
+            <span><i className="fa-brands fa-whatsapp"/> Easy WhatsApp ordering</span>
+          </div>
+        </div>
+        <div className="hero-video-caption"><span className="hero-live-dot"/> TAKE A LOOK INSIDE OUR STORE <span className="hero-caption-line"/></div>
+        <div className="hero-scroll-cue"><i className="fa-solid fa-arrow-down"/></div>
+      </section>
       <section className="benefits"><div><span className="benefit-icon"><Package/></span><div><strong>Handpicked essentials</strong><small>Useful tech for every day</small></div></div><div><span className="benefit-icon"><ShieldCheck/></span><div><strong>Shop with confidence</strong><small>Ask us before you order</small></div></div><div><span className="benefit-icon"><MessageCircle/></span><div><strong>Easy WhatsApp orders</strong><small>Quick and personal support</small></div></div></section>
       <section className="category-section section-wrap" id="categories"><div className="section-heading"><div><p className="eyebrow">FIND YOUR FIT</p><h2>Shop by category<span>.</span></h2></div><a href="#products" className="view-all">View all products <ArrowRight size={16}/></a></div><div className="category-grid">{categories.filter(c => c.id !== 'all').map((c, i) => { const icons = [<Smartphone/>, <Headphones/>, <Cable/>, <Watch/>]; return <button key={c.id} className={activeCategory === c.id ? 'category-card active' : 'category-card'} onClick={() => { setActiveCategory(c.id); document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' }) }}><span className="category-icon">{icons[i % icons.length]}</span><strong>{c.name}</strong><span className="category-arrow"><ArrowRight size={16}/></span></button> })}</div></section>
       <section className="products-section section-wrap" id="products"><div className="section-heading products-heading"><div><p className="eyebrow">THE GOOD STUFF</p><h2>Popular picks<span>.</span></h2><p className="muted">A little something to make your everyday better.</p></div><div className="product-tools"><label className="search-box"><Search size={17}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search accessories…"/></label></div></div><div className="filter-row"><button className={activeCategory === 'all' ? 'filter-chip active' : 'filter-chip'} onClick={() => setActiveCategory('all')}>All products</button>{categories.filter(c => c.id !== 'all').map(c => <button key={c.id} className={activeCategory === c.id ? 'filter-chip active' : 'filter-chip'} onClick={() => setActiveCategory(c.id)}>{c.name}</button>)}</div>
