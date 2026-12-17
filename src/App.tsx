@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { ArrowRight, Search, ShoppingBag, ShoppingCart, Menu, X, Plus, Minus, Trash2, ShieldCheck, Package, LayoutDashboard, LogOut, Pencil, ImagePlus, Smartphone, Headphones, Cable, Watch, Zap, ChevronDown, MessageCircle, CheckCircle2 } from 'lucide-react'
-import { isSupabaseConfigured, supabase, WHATSAPP_NUMBER } from './lib/supabase'
+import { isSupabaseConfigured, supabase, WHATSAPP_NUMBER, ADMIN_EMAIL } from './lib/supabase'
 import type { Category, Product } from './lib/supabase'
 
 const demoCategories: Category[] = [
@@ -61,7 +61,7 @@ export default function App() {
       if (!supabase) { setLoading(false); return }
       const { data: { session: current } } = await supabase.auth.getSession()
       setSession(current)
-      if (current?.user) {
+      if (current?.user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
         const { data } = await supabase.from('admin_users').select('user_id').eq('user_id', current.user.id).maybeSingle()
         setIsAdmin(Boolean(data))
       }
@@ -111,7 +111,8 @@ export default function App() {
     e.preventDefault()
     if (!supabase) return setNotice('Connect Supabase first using .env.local.')
     setSaving(true)
-    const { data, error } = await supabase.auth.signInWithPassword({ email: loginEmail, password: loginPassword })
+    if (loginEmail.trim().toLowerCase() !== ADMIN_EMAIL.toLowerCase()) { setNotice('This email is not authorized for the admin panel.'); setSaving(false); return }
+    const { data, error } = await supabase.auth.signInWithPassword({ email: ADMIN_EMAIL, password: loginPassword })
     if (error || !data.user) setNotice(error?.message || 'Login failed.')
     else {
       const { data: allowed, error: checkError } = await supabase.from('admin_users').select('user_id').eq('user_id', data.user.id).maybeSingle()
