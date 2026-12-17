@@ -31,7 +31,9 @@ export default function App() {
   const [search, setSearch] = useState('')
   const [cartOpen, setCartOpen] = useState(false)
   const [mobileMenu, setMobileMenu] = useState(false)
-  const [page, setPage] = useState<'shop' | 'admin'>('shop')
+  const [page, setPage] = useState<'shop' | 'admin'>(() => window.location.pathname === '/admin' ? 'admin' : 'shop')
+  const navigatePage = (next: 'shop' | 'admin') => { window.history.pushState({}, '', next === 'admin' ? '/admin' : '/'); setPage(next) }
+  useEffect(() => { const onPop = () => setPage(window.location.pathname === '/admin' ? 'admin' : 'shop'); window.addEventListener('popstate', onPop); return () => window.removeEventListener('popstate', onPop) }, [])
   const [session, setSession] = useState<any>(null)
   const [isAdmin, setIsAdmin] = useState(false)
   const [loading, setLoading] = useState(true)
@@ -122,7 +124,7 @@ export default function App() {
     }
     setSaving(false)
   }
-  const signOut = async () => { await supabase?.auth.signOut(); setSession(null); setIsAdmin(false); setPage('shop') }
+  const signOut = async () => { await supabase?.auth.signOut(); setSession(null); setIsAdmin(false); navigatePage('shop') }
 
   const saveProduct = async (e: FormEvent) => {
     e.preventDefault()
@@ -171,7 +173,7 @@ export default function App() {
   }
 
   if (page === 'admin') return <main className="admin-shell">
-    <header className="admin-top"><button className="brand" onClick={() => setPage('shop')}><span className="brand-mark">M</span><span>Mahadev<span className="brand-light"> Admin</span></span></button><button className="text-button" onClick={() => setPage('shop')}>Back to store <ArrowRight size={16}/></button></header>
+    <header className="admin-top"><button className="brand" onClick={() => navigatePage('shop')}><span className="brand-mark">M</span><span>Mahadev<span className="brand-light"> Admin</span></span></button><button className="text-button" onClick={() => setPage('shop')}>Back to store <ArrowRight size={16}/></button></header>
     {!isAdmin ? <section className="login-wrap"><div className="login-card"><div className="login-icon"><ShieldCheck size={25}/></div><p className="eyebrow">RESTRICTED ACCESS</p><h1>Admin sign in</h1><p className="muted">Sign in with the administrator account created in Supabase.</p>
       {!isSupabaseConfigured && <div className="notice warning">Supabase is not configured. Add your project URL and public key to .env.local.</div>}
       <form onSubmit={signIn} className="form-stack"><label>Email address<input type="email" value={loginEmail} onChange={e => setLoginEmail(e.target.value)} required placeholder="admin@example.com"/></label><label>Password<input type="password" value={loginPassword} onChange={e => setLoginPassword(e.target.value)} required placeholder="Your password"/></label><button className="primary-btn full" disabled={saving || !isSupabaseConfigured}>{saving ? 'Signing in…' : 'Sign in securely'} <ArrowRight size={17}/></button></form>
@@ -194,8 +196,8 @@ export default function App() {
 
   return <div className="site-shell">
     <div className="announcement"><span>⚡ Accessories that match your everyday</span><span className="announcement-right">Quality picks. Great prices. Easy WhatsApp ordering.</span></div>
-    <header className="site-header"><a className="brand" href="#" onClick={() => { setPage('shop'); window.scrollTo({ top: 0, behavior: 'smooth' }) }}><span className="brand-mark">M</span><span>Mahadev<span className="brand-light"> Mobile Accessories</span></span></a>
-      <nav className={mobileMenu ? 'nav-links open' : 'nav-links'}><a href="#home" onClick={() => setMobileMenu(false)}>Home</a><a href="#categories" onClick={() => setMobileMenu(false)}>Categories</a><a href="#products" onClick={() => setMobileMenu(false)}>Shop</a><button className="nav-admin" onClick={() => { setPage('admin'); setMobileMenu(false) }}>Admin <ShieldCheck size={14}/></button></nav>
+    <header className="site-header"><a className="brand" href="#" onClick={() => { navigatePage('shop'); window.scrollTo({ top: 0, behavior: 'smooth' }) }}><span className="brand-mark">M</span><span>Mahadev<span className="brand-light"> Mobile Accessories</span></span></a>
+      <nav className={mobileMenu ? 'nav-links open' : 'nav-links'}><a href="#home" onClick={() => setMobileMenu(false)}>Home</a><a href="#categories" onClick={() => setMobileMenu(false)}>Categories</a><a href="#products" onClick={() => setMobileMenu(false)}>Shop</a><button className="nav-admin" onClick={() => { navigatePage('admin'); setMobileMenu(false) }}>Admin <ShieldCheck size={14}/></button></nav>
       <div className="header-actions"><button className="cart-button" onClick={() => setCartOpen(true)}><ShoppingCart size={19}/><span>Cart</span><b>{totalItems}</b></button><button className="menu-toggle" onClick={() => setMobileMenu(!mobileMenu)} aria-label="Toggle menu">{mobileMenu ? <X/> : <Menu/>}</button></div>
     </header>
     <main>
