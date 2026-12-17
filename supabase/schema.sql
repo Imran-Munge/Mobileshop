@@ -25,6 +25,14 @@ create table if not exists public.products (
   updated_at timestamptz not null default now()
 );
 
+insert into public.categories (name, slug) values
+  ('Phone Covers', 'phone-covers'),
+  ('Audio', 'audio'),
+  ('Chargers & Cables', 'chargers-cables'),
+  ('Wearables', 'wearables'),
+  ('Power Banks', 'power-banks')
+on conflict (slug) do nothing;
+
 create index if not exists products_category_id_idx on public.products(category_id);
 create index if not exists products_active_created_idx on public.products(is_active, created_at desc);
 
