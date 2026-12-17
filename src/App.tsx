@@ -173,7 +173,7 @@ export default function App() {
   }
 
   if (page === 'admin') return <main className="admin-shell">
-    <header className="admin-top"><button className="brand" onClick={() => navigatePage('shop')}><span className="brand-mark">M</span><span>Mahadev<span className="brand-light"> Admin</span></span></button><button className="text-button" onClick={() => setPage('shop')}>Back to store <ArrowRight size={16}/></button></header>
+    <header className="admin-top"><button className="brand" onClick={() => navigatePage('shop')}><span className="brand-mark">M</span><span>Mahadev<span className="brand-light"> Admin</span></span></button><button className="text-button" onClick={() => navigatePage('shop')}>Back to store <ArrowRight size={16}/></button></header>
     {!isAdmin ? <section className="login-wrap"><div className="login-card"><div className="login-icon"><ShieldCheck size={25}/></div><p className="eyebrow">RESTRICTED ACCESS</p><h1>Admin sign in</h1><p className="muted">Sign in with the administrator account created in Supabase.</p>
       {!isSupabaseConfigured && <div className="notice warning">Supabase is not configured. Add your project URL and public key to .env.local.</div>}
       <form onSubmit={signIn} className="form-stack"><label>Email address<input type="email" value={loginEmail} onChange={e => setLoginEmail(e.target.value)} required placeholder="admin@example.com"/></label><label>Password<input type="password" value={loginPassword} onChange={e => setLoginPassword(e.target.value)} required placeholder="Your password"/></label><button className="primary-btn full" disabled={saving || !isSupabaseConfigured}>{saving ? 'Signing in…' : 'Sign in securely'} <ArrowRight size={17}/></button></form>
