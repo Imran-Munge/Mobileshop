@@ -39,7 +39,26 @@ export default {
 
     const reqUrl = new URL(request.url)
     const queryPath = reqUrl.searchParams.getAll('__sb_path').join('/').replace(/^\/+/, '')
-    reqUrl.searchParams.delete('__sb_path')
+    // Vercel rewrites /api/sb/<path> to /api/sb?__sb_path=<path>.
+    // Strip only this routing parameter; preserve the original query bytes
+    // so PostgREST filters are not decoded and re-encoded by URLSearchParams.
+    const rawQuery = request.url.includes('?')
+      ? request.url.slice(request.url.indexOf('?') + 1)
+      : ''
+    const forwardedQuery = rawQuery
+      .split('&')
+      .filter(Boolean)
+      .filter((part) => {
+        const rawName = part.split('=', 1)[0].replace(/\+/g, ' ')
+        try {
+          return decodeURIComponent(rawName) !== '__sb_path'
+        } catch {
+          // Keep malformed query keys unchanged; let Supabase return the
+          // appropriate validation error rather than silently dropping data.
+          return true
+        }
+      })
+      .join('&')
 
     const rawPath = queryPath || reqUrl.pathname.replace(/^\/api\/sb\/?/, '')
     const normalizedPath = new URL(`https://proxy.local/${rawPath}`).pathname.replace(/^\/+/, '')
@@ -48,8 +67,8 @@ export default {
       return Response.json({ error: 'Not found' }, { status: 404 })
     }
 
-    const search = reqUrl.searchParams.toString()
-    const targetUrl = `${supabaseUrl}/${normalizedPath}${search ? `?${search}` : ''}`
+    const search = forwardedQuery ? `?${forwardedQuery}` : ''
+    const targetUrl = `${supabaseUrl}/${normalizedPath}${search}`
 
     const outgoingHeaders = new Headers()
     request.headers.forEach((value, key) => {
