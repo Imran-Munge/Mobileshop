@@ -1,5 +1,6 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/api/sb/:path*", "destination": "/api/sb?__sb_path=:path*" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
