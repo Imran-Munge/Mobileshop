@@ -2,7 +2,8 @@ import { createClient } from '@supabase/supabase-js'
 
 const directUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim().replace(/\/+$/, '')
 const key = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim()
-const useProxy = (import.meta.env.VITE_USE_SUPABASE_PROXY as string | undefined) !== 'false'
+// Connect directly to Supabase by default. Enable the proxy only when the host has a compatible /api/sb endpoint.
+const useProxy = (import.meta.env.VITE_USE_SUPABASE_PROXY as string | undefined)?.trim() === 'true'
 
 export const isSupabaseConfigured = Boolean(directUrl && key && !directUrl.includes('YOUR_PROJECT'))
 
