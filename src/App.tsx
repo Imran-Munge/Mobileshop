@@ -270,7 +270,7 @@ export default function App() {
     <main>
       <section className="hero hero-video" id="home">
         <video className="hero-background-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
-          <source src="/ScreenRecording_12-17-2026%2017-56-00_1.mov" type="video/quicktime" />
+          <source src="/hero-background.mp4" type="video/mp4" />
         </video>
         <div className="hero-video-shade"/>
         <div className="hero-content">
