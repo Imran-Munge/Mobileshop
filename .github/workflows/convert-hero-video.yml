@@ -19,9 +19,10 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Verify FFmpeg is available
+      - name: Install FFmpeg
         run: |
-          command -v ffmpeg
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y ffmpeg
           ffmpeg -version | head -n 2
 
       - name: Convert MOV to web-compatible MP4
