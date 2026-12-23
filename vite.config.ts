@@ -16,6 +16,9 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     server: { proxy },
-    preview: { proxy },
+    preview: {
+      proxy,
+      allowedHosts: ['mobileshop-giey.onrender.com'],
+    },
   }
 })
