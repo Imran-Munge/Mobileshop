@@ -19,17 +19,18 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Install FFmpeg
+      - name: Verify FFmpeg is available
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          command -v ffmpeg
+          ffmpeg -version | head -n 2
 
       - name: Convert MOV to web-compatible MP4
         run: |
-          ffmpeg -y -i "public/ScreenRecording_12-17-2026 17-56-00_1.mov" \
-            -map 0:v:0 -an -c:v libx264 -preset medium -crf 24 \
+          test -s "public/ScreenRecording_12-17-2026 17-56-00_1.mov"
+          ffmpeg -hide_banner -y -i "public/ScreenRecording_12-17-2026 17-56-00_1.mov" \
+            -map 0:v:0 -an -c:v libx264 -preset veryfast -crf 25 \
             -pix_fmt yuv420p -movflags +faststart -vf "scale='min(1280,iw)':-2" \
-            public/hero-background.mp4
+            -movflags faststart public/hero-background.mp4
           test -s public/hero-background.mp4
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,pix_fmt \
             -of default=noprint_wrappers=1 public/hero-background.mp4
