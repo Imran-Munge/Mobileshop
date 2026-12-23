@@ -1,0 +1,43 @@
+name: Convert hero background video
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/convert-hero-video.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Convert MOV to web-compatible MP4
+        run: |
+          ffmpeg -y -i "public/ScreenRecording_12-17-2026 17-56-00_1.mov" \
+            -map 0:v:0 -an -c:v libx264 -preset medium -crf 24 \
+            -pix_fmt yuv420p -movflags +faststart -vf "scale='min(1280,iw)':-2" \
+            public/hero-background.mp4
+          test -s public/hero-background.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,pix_fmt \
+            -of default=noprint_wrappers=1 public/hero-background.mp4
+
+      - name: Commit converted video
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/hero-background.mp4
+          git commit -m "Add browser-compatible hero background video" || exit 0
+          git push origin main
